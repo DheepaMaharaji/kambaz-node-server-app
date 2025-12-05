@@ -1,4 +1,5 @@
 import express from 'express';
+import mongoose from "mongoose";
 import cors from "cors";
 import Hello from "./Hello.js";
 import Lab5 from "./Lab5/index.js";
@@ -11,6 +12,21 @@ import "dotenv/config";
 import session from "express-session";
 import EnrollmentsRoutes from './Kambaz/Enrollments/routes.js';
 
+const CONNECTION_STRING = process.env.DATABASE_CONNECTION_STRING || "mongodb+srv://Cluster34020:UFx1aUFMUnBj@cluster34020.ywwknkr.mongodb.net/kambaz?retryWrites=true&w=majority&appName=Cluster34020"
+//mongoose.connect(CONNECTION_STRING);
+async function connectToDatabase() {
+    try {
+        mongoose.set('debug', true);
+        await mongoose.connect(CONNECTION_STRING);
+        console.log("MongoDB Atlas Connected successfully!");
+    } catch (error) {
+        console.error("❌ Database connection failed:", error.message);
+        // Optional: Exit the process if the connection fails on startup
+        process.exit(1); 
+    }
+}
+
+connectToDatabase();
 const app = express();
 app.use(
  cors({

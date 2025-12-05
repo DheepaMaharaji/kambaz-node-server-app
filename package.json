@@ -30,6 +30,9 @@
       "dotenv": "^17.2.3",
       "express": "^5.1.0",
       "express-session": "^1.18.2",
+      "mongoose": "^9.0.0",
+      "mongoose-sequence": "^6.0.1",
+      "nanoid": "^5.1.6",
       "uuid": "^13.0.0"
    },
    "start": "node index.js",

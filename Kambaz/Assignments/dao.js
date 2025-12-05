@@ -1,32 +1,26 @@
 import { v4 as uuidv4 } from "uuid";
-export default function AssignmentsDao(db) {
+import model from "./model.js";
+export default function AssignmentsDao() {
     function findAssignmentsForCourse(courseId) {
-        const { assignments } = db;
-        return assignments.filter((assignment) => assignment.course === courseId);
+        return model.find({ course: courseId });
     }
     function createAssignment(assignment) {
-        const newAssignment = { ...assignment, _id: uuidv4() };
-        db.assignments = [...db.assignments, newAssignment];
-        return newAssignment;
+        return model.create({
+            ...assignment,
+            _id: uuidv4()  // use uid as the document ID
+        });
     }
 
     function deleteAssignment(assignmentId) {
-        const { assignments } = db;
-        db.assignments = assignments.filter((assignment) => assignment._id !== assignmentId);
+        return model.findByIdAndDelete(assignmentId);
     }
 
     function updateAssignment(assignmentId, assignmentUpdates) {
-        const { assignments } = db;
-        console.log("Updating assignment with id:", assignmentId);
-        const assignment = assignments.find((assignment) => assignment._id === assignmentId);
-        if (!assignment) {
-        console.log(`Assignment with id ${assignmentId} not found.`);
-        return null; // or throw an error, depending on your design
-        }
-
-        Object.assign(assignment, assignmentUpdates);
-        console.log("Updated assignment:", assignment);
-        return assignment;
+        return model.findByIdAndUpdate(
+            assignmentId,         // _id of the assignment (uid)
+            assignmentUpdates,    // object with fields to update
+            { new: true }         // return the updated document
+        );
     }
     return { findAssignmentsForCourse, createAssignment, deleteAssignment, updateAssignment };
 }
