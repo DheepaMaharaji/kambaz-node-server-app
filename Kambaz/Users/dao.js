@@ -12,9 +12,9 @@ export default function UsersDao() {
 
         const findUserByCredentials = (username, password) =>model.findOne({ username, password });
 
-        const updateUser = (userId, user) => model.updateOne({ _id: userId }, { $set: user });
+        const updateUser = (userId, user) => model.updateOne({ id: userId }, { $set: user });
 
-        const deleteUser = (userId) =>  model.deleteOne({ _id: userId });
+        const deleteUser = (userId) =>  model.deleteOne({ id: userId });
 
         const findUsersByRole = (role) => model.find({ role: role });
         
@@ -26,7 +26,7 @@ export default function UsersDao() {
        };
 
        const createUser = (user) => {
-       const newUser = { ...user, _id: uuidv4() };
+       const newUser = { ...user, id: uuidv4() };
        return model.create(newUser);
        };
 

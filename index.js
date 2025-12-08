@@ -8,10 +8,14 @@ import UserRoutes from "./Kambaz/Users/routes.js";
 import CourseRoutes from "./Kambaz/Courses/routes.js";
 import ModulesRoutes from "./Kambaz/Modules/routes.js";
 import AssignmentsRoute from './Kambaz/Assignments/routes.js';
+import PostsRoutes from './Kambaz/Posts/routes.js';
 import "dotenv/config";
 import session from "express-session";
 import EnrollmentsRoutes from './Kambaz/Enrollments/routes.js';
-
+import FolderRoutes from './Kambaz/Folder/routes.js';
+import AnswerRoutes from './Kambaz/Answers/routes.js';
+import DiscussionRoutes from './Kambaz/Discussions/routes.js';
+import ReplyRoutes from './Kambaz/Replies/routes.js';
 const CONNECTION_STRING = process.env.DATABASE_CONNECTION_STRING || "mongodb+srv://Cluster34020:UFx1aUFMUnBj@cluster34020.ywwknkr.mongodb.net/kambaz?retryWrites=true&w=majority&appName=Cluster34020"
 //mongoose.connect(CONNECTION_STRING);
 async function connectToDatabase() {
@@ -59,4 +63,9 @@ CourseRoutes(app, db);
 ModulesRoutes(app, db);
 AssignmentsRoute(app, db);
 EnrollmentsRoutes(app, db);
+PostsRoutes(app);
+FolderRoutes(app);
+AnswerRoutes(app);
+DiscussionRoutes(app);
+ReplyRoutes(app);
 app.listen(process.env.PORT || 4000)
