@@ -40,8 +40,13 @@ export default function EnrollmentsRoutes(app) {
    res.send(status);
  };
 
+ const findUsersForCourse = async (req, res) => {
+    const { courseId } = req.params;
+    const users = await dao.findUsersForCourse(courseId);
+    res.json(users);
+  };
 
-  
+  app.get("/api/courses/:courseId/users", findUsersForCourse);
   app.delete("/api/courses/:courseId", deleteCourse);
   app.get("/api/users/current/courses", findCoursesForEnrolledUser);
   //app.get("/api/users/:userId/enrollments", findEnrollmentsForUser);

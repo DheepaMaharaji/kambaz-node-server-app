@@ -59,19 +59,35 @@ export default function PostsRoutes(app) {
     }
   });
 
-  // Get posts by folder
-  app.get("/api/courses/:courseId/posts/folder", async (req, res) => {
-    try {
-      const { folderIds } = req.query;
-      if (!folderIds) {
-        return res.status(400).json({ error: "folderIds is required" });
-      }
-      const posts = await dao.findPostsByFolder(req.params.courseId, folderIds.split(','));
-      res.json(posts);
-    } catch (err) {
-      res.status(500).json({ error: err.message });
+  //get posts by folder
+ app.get("/api/courses/:courseId/posts/by-folder", async (req, res) => {
+  try {
+    const { courseId } = req.params;
+    const { folderName, userId, userRole } = req.query;
+    
+    // Build query
+    let query = { course: courseId };
+    
+    // Filter by folder if not "All"
+    if (folderName && folderName !== 'All') {
+      query.folder = folderName;
     }
-  });
+    
+    // Filter by visibility based on user role
+    if (userRole && userRole.toLowerCase() === 'student') {
+      query.$or = [
+        { to: 'Entire Class' },
+        { users: userId }
+      ];
+    }
+    
+    const posts = await dao.findPostsByQuery(query);
+    res.json(posts);
+  } catch (err) {
+    console.error("Error fetching posts by folder:", err);
+    res.status(500).json({ error: err.message });
+  }
+});
 
   // Get posts by author
   app.get("/api/courses/:courseId/posts/author/:authorId", async (req, res) => {

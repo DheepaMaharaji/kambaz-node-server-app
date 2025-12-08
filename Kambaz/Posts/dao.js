@@ -366,6 +366,9 @@ export default function PostsDao() {
     return updatedPost;
   }
 
+  const findPostsByQuery = async (query) => {
+    return await model.find(query).sort({ createdAt: -1 });
+  };
 
   return {
     createPost,
@@ -385,5 +388,6 @@ export default function PostsDao() {
     getPostCount,
     addDiscussionToPost,
     removeDiscussionFromPost,
+    findPostsByQuery,
   };
 }
